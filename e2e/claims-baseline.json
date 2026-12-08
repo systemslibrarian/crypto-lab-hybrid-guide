@@ -1,0 +1,40 @@
+{
+  "capturedFrom": "main @ 8490751 (pre-edit build); #hybrid-impl-study removed; transcript-binding exhibit run for each case",
+  "capturedAt": "2026-12-08",
+  "sha256": "d945d1fcd08ce512ccdf6eb583af9dd940cd6c2e209850e4f4ef53395e05d1a0",
+  "length": 12153,
+  "textContentSha256": "7f48ac536a9433d136552aad6df0cd9f434029bf583ca05847542cce5bdbc1e2",
+  "textContentLength": 16151,
+  "contextCases": {
+    "same": {
+      "rows": [
+        "Sender/recipient DH agreement\tYES",
+        "Distinct public inputs\tNO",
+        "Equal raw DH secrets\tYES",
+        "Equal secret-only KDF outputs\tYES",
+        "Equal context-bound KDF outputs\tYES"
+      ],
+      "status": "Control complete. Read the computed equality checks below; this control alone does not establish security."
+    },
+    "inverse": {
+      "rows": [
+        "Sender/recipient DH agreement\tYES",
+        "Distinct public inputs\tYES",
+        "Equal raw DH secrets\tYES",
+        "Equal secret-only KDF outputs\tYES",
+        "Equal context-bound KDF outputs\tNO"
+      ],
+      "status": "BINDING COUNTEREXAMPLE — distinct public inputs give equal raw and secret-only outputs; the context-bound keys differ."
+    },
+    "fresh": {
+      "rows": [
+        "Sender/recipient DH agreement\tYES",
+        "Distinct public inputs\tYES",
+        "Equal raw DH secrets\tNO",
+        "Equal secret-only KDF outputs\tNO",
+        "Equal context-bound KDF outputs\tNO"
+      ],
+      "status": "Control complete. Read the computed equality checks below; this control alone does not establish security."
+    }
+  }
+}
