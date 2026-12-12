@@ -35,7 +35,10 @@ const snap = (s: string) =>
     .replace(/(?:\b[0-9A-F]{2}\b ){7}\b[0-9A-F]{2}\b/g, '<fingerprint>')
     .replace(/\b[0-9a-f]{6,}…/g, '<hex…>')
     .replace(/\b\d{8,}\b/g, '<num>')
-    .replace(/\b6[34]-bit\b/g, '<6x>-bit');
+    .replace(/\b6[34]-bit\b/g, '<6x>-bit')
+    // Candidate keys are random, so identical builds can match different byte counts.
+    // Normalize only that numerator; retain the pinned 32-byte key width.
+    .replace(/best candidate matched \d+\/32 bytes/g, 'best candidate matched <random>/32 bytes');
 async function noteText(page: Page) {
   await page.goto('./');
   const note = page.locator(`#${ID}`);

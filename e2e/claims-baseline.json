@@ -1,10 +1,10 @@
 {
-  "capturedFrom": "main @ 8490751 (pre-edit build); #hybrid-impl-study removed; transcript-binding exhibit run for each case",
-  "capturedAt": "2026-12-08",
-  "sha256": "d945d1fcd08ce512ccdf6eb583af9dd940cd6c2e209850e4f4ef53395e05d1a0",
-  "length": 12153,
-  "textContentSha256": "7f48ac536a9433d136552aad6df0cd9f434029bf583ca05847542cce5bdbc1e2",
-  "textContentLength": 16151,
+  "capturedFrom": "Page text: reviewed copy-only 12 December 2026 curve notice, conditional model labels, and normalization of random candidate-match numerator; #hybrid-impl-study removed. contextCases unchanged from main @ 8490751 (8 December pre-edit build); transcript-binding exhibit run for each case.",
+  "capturedAt": "2026-12-12",
+  "sha256": "37a62314cb70a4c0135dda1e95841a35cd1bcb4942d7fda3e232cdb5f080f402",
+  "length": 14792,
+  "textContentSha256": "a761dca47dcb2c9dc0e37ef349fd30593f143b972d3dcee350a12912775c9cc3",
+  "textContentLength": 18790,
   "contextCases": {
     "same": {
       "rows": [

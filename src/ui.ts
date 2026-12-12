@@ -13,6 +13,7 @@ import {
 	type Combiner,
 	type BreakState,
 } from './engine.ts';
+import { renderCurveStatus } from './curve-status.ts';
 import {
 	DECISION,
 	DEPLOYMENTS,
@@ -158,10 +159,12 @@ function renderHero(): HTMLElement {
     <aside class="cl-hero-why" aria-label="Why it matters">
       <span class="cl-hero-why-label">WHY IT MATTERS</span>
       <p class="cl-hero-why-text">
-        A quantum computer could break X25519, and young PQC schemes could still fall to
-        cryptanalysis. An analyzed hybrid can hedge these risks under its component
-        and combiner assumptions. This custom hash experiment illustrates binding;
-        it does not establish that security proof or a real KEM attack.
+        Governments and browsers are accelerating the move to post-quantum cryptography.
+        <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome recommends X25519MLKEM768</a>.
+        An analyzed hybrid can hedge component risks under its exact component and combiner
+        assumptions. A classical fallback depends on that component still holding.
+        This custom hash experiment illustrates binding; it does not establish that security
+        proof or a real KEM attack.
       </p>
     </aside>
   `;
@@ -189,9 +192,9 @@ function renderPlayground(): { node: HTMLElement; controller: PlaygroundControll
         <h2 id="playground-heading" tabindex="-1">The Combiner</h2>
         <p class="section-footnote">
           Two component shared secrets feed a combiner that derives one session key (real SHA-256
-          via Web Crypto), which encrypts one record with AES-256-GCM. Break a component and the
-          attacker is handed that secret, derives candidate keys, and actually tries to decrypt the
-          record — the verdict below is whatever those attempts did.
+          via Web Crypto), which encrypts one record with AES-256-GCM. Each toggle supplies a
+          simulated component secret to the guesser, which derives candidate keys and tries to
+          decrypt the record. The verdict reports those attempts, not a real primitive break.
         </p>
       </div>
       <kbd class="kbd-hint" title="Keyboard shortcuts">
@@ -210,12 +213,12 @@ function renderPlayground(): { node: HTMLElement; controller: PlaygroundControll
         <g id="diag-classical-group">
           <rect x="6" y="12" width="120" height="40" rx="12" fill="none" stroke="var(--accent)" stroke-width="2" id="diag-classical-rect"/>
           <text x="66" y="32" text-anchor="middle" fill="var(--ink-strong)" font-family="var(--mono)" font-size="11">X25519</text>
-          <text x="66" y="46" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--mono)" font-size="9.5" id="diag-classical-state">intact</text>
+          <text x="66" y="46" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--mono)" font-size="9.5" id="diag-classical-state">withheld</text>
         </g>
         <g id="diag-pq-group">
           <rect x="6" y="88" width="120" height="40" rx="12" fill="none" stroke="var(--accent-3)" stroke-width="2" id="diag-pq-rect"/>
           <text x="66" y="108" text-anchor="middle" fill="var(--ink-strong)" font-family="var(--mono)" font-size="11">ML-KEM-768</text>
-          <text x="66" y="122" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--mono)" font-size="9.5" id="diag-pq-state">intact</text>
+          <text x="66" y="122" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--mono)" font-size="9.5" id="diag-pq-state">withheld</text>
         </g>
         <path d="M126 32 C 180 32, 180 70, 210 70" fill="none" stroke="url(#diagFlow)" stroke-width="2.5" id="diag-path-classical"/>
         <path d="M126 108 C 180 108, 180 70, 210 70" fill="none" stroke="url(#diagFlow)" stroke-width="2.5" id="diag-path-pq"/>
@@ -237,7 +240,7 @@ function renderPlayground(): { node: HTMLElement; controller: PlaygroundControll
         <p class="mono-inline comp-secret" id="ss-classical">—</p>
         <label class="break-toggle">
           <input type="checkbox" id="break-classical" />
-          <span>Quantum computer breaks this</span>
+          <span>Supply simulated classical secret</span>
         </label>
       </div>
       <div class="comp-card comp-card--pq" id="card-pq">
@@ -245,7 +248,7 @@ function renderPlayground(): { node: HTMLElement; controller: PlaygroundControll
         <p class="mono-inline comp-secret" id="ss-pq">—</p>
         <label class="break-toggle">
           <input type="checkbox" id="break-pq" />
-          <span>Cryptanalysis breaks this</span>
+          <span>Supply simulated PQ secret</span>
         </label>
       </div>
     </div>
@@ -254,16 +257,16 @@ function renderPlayground(): { node: HTMLElement; controller: PlaygroundControll
       <legend class="scenario-presets__legend">Try a scenario</legend>
       <div class="scenario-presets__row" role="group">
         <button type="button" class="preset-button" data-scenario="both-ok" data-key="1">
-          <span class="preset-button__key" aria-hidden="true">1</span> Both intact
+          <span class="preset-button__key" aria-hidden="true">1</span> Both secrets withheld
         </button>
         <button type="button" class="preset-button" data-scenario="break-classical" data-key="2">
-          <span class="preset-button__key" aria-hidden="true">2</span> Quantum breaks X25519
+          <span class="preset-button__key" aria-hidden="true">2</span> Classical secret supplied
         </button>
         <button type="button" class="preset-button" data-scenario="break-pq" data-key="3">
-          <span class="preset-button__key" aria-hidden="true">3</span> Cryptanalysis breaks ML-KEM
+          <span class="preset-button__key" aria-hidden="true">3</span> PQ secret supplied
         </button>
         <button type="button" class="preset-button preset-button--danger" data-scenario="break-both" data-key="4">
-          <span class="preset-button__key" aria-hidden="true">4</span> Worst case
+          <span class="preset-button__key" aria-hidden="true">4</span> Both secrets supplied
         </button>
       </div>
     </fieldset>
@@ -440,8 +443,8 @@ const sessionKey = new Uint8Array(
 		pqPath?.classList.toggle('is-broken', state.pqBroken);
 		classicalRect?.classList.toggle('is-broken', state.classicalBroken);
 		pqRect?.classList.toggle('is-broken', state.pqBroken);
-		if (classicalState) classicalState.textContent = state.classicalBroken ? 'broken' : 'intact';
-		if (pqState) pqState.textContent = state.pqBroken ? 'broken' : 'intact';
+		if (classicalState) classicalState.textContent = state.classicalBroken ? 'supplied' : 'withheld';
+		if (pqState) pqState.textContent = state.pqBroken ? 'supplied' : 'withheld';
 	}
 
 	// Which halves the grids show as unknown comes from the secrets the attack
@@ -696,8 +699,8 @@ function renderTimeline(): HTMLElement {
         <h2 id="timeline-heading" tabindex="-1">Published Guidance and an Illustrative Future</h2>
         <p class="section-footnote">
           Drag the year to explore a scenario. The 2024–2026 entries describe published developments;
-          later dates and security states are assumptions, not forecasts or official deadlines.
-          “Safe” means the model assumes that component holds, not a security certification.
+          later dates are illustrative. All component states, including present-day states,
+          are scenario assumptions, not security certifications or official migration deadlines.
         </p>
       </div>
     </div>
@@ -723,8 +726,8 @@ function renderTimeline(): HTMLElement {
       <div class="timeline-readout">
         <div class="timeline-year" id="timeline-year">${TIMELINE_EVENTS[initialIdx].year}</div>
         <div class="timeline-states">
-          <span class="state-chip" id="state-classical" data-state="safe">classical: <strong>safe</strong></span>
-          <span class="state-chip" id="state-pq" data-state="safe">post-quantum: <strong>safe</strong></span>
+          <span class="state-chip" id="state-classical" data-state="safe">classical: <strong>assumed to hold</strong></span>
+          <span class="state-chip" id="state-pq" data-state="safe">post-quantum: <strong>assumed to hold</strong></span>
         </div>
       </div>
       <div class="timeline-body">
@@ -745,7 +748,7 @@ function renderTimeline(): HTMLElement {
               </div>
             </header>
             <p class="harvest-card__hash mono-inline">${classicalHash}…</p>
-            <p class="harvest-card__status" id="harvest-classical-status">still encrypted</p>
+            <p class="harvest-card__status" id="harvest-classical-status">assumed unreadable</p>
             <div class="harvest-card__crack" aria-hidden="true"></div>
           </article>
           <article class="harvest-card harvest-card--hybrid" id="harvest-hybrid">
@@ -757,7 +760,7 @@ function renderTimeline(): HTMLElement {
               </div>
             </header>
             <p class="harvest-card__hash mono-inline">${hybridHash}…</p>
-            <p class="harvest-card__status" id="harvest-hybrid-status">still encrypted</p>
+            <p class="harvest-card__status" id="harvest-hybrid-status">assumed unreadable</p>
           </article>
         </div>
       </div>
@@ -788,13 +791,19 @@ function renderTimeline(): HTMLElement {
 		return best;
 	}
 
+	const stateLabels: Record<TimelineEvent['classical'], string> = {
+		safe: 'assumed to hold',
+		fragile: 'assumed at risk',
+		broken: 'assumed broken',
+	};
+
 	function paint(year: number): void {
 		const event = currentEvent(year);
 		yearEl.textContent = String(year);
 		labelEl.textContent = event.label;
 		detailEl.textContent = event.detail;
-		stateClassical.innerHTML = `classical: <strong>${event.classical}</strong>`;
-		statePq.innerHTML = `post-quantum: <strong>${event.pq}</strong>`;
+		stateClassical.innerHTML = `classical: <strong>${stateLabels[event.classical]}</strong>`;
+		statePq.innerHTML = `post-quantum: <strong>${stateLabels[event.pq]}</strong>`;
 		stateClassical.dataset.state = event.classical;
 		statePq.dataset.state = event.pq;
 
@@ -808,7 +817,7 @@ function renderTimeline(): HTMLElement {
 			implEl.dataset.tone = 'warn';
 		} else {
 			implEl.textContent =
-				'The model assumes both components hold today. Hybrid adds a classical hedge; pure-PQ protection relies on the PQ component. Classical-only recordings retain future quantum risk.';
+				'The model assumes both components hold at this date; it does not assess their current security. Hybrid adds a conditional classical hedge; pure-PQ protection relies on the PQ component. Follow current migration guidance independently of this illustration.';
 			implEl.dataset.tone = 'ok';
 		}
 
@@ -816,11 +825,11 @@ function renderTimeline(): HTMLElement {
 		harvestClassical.classList.toggle('is-cracked', cracked);
 		harvestClassicalLock.textContent = cracked ? '🔓' : '🔒';
 		harvestClassicalStatus.textContent = cracked
-			? `decrypted in ${year} · classical half broke`
-			: 'still encrypted';
+			? `scenario: decrypted in ${year} · assumed classical break`
+			: 'assumed unreadable';
 		harvestHybridStatus.textContent = cracked
-			? 'still encrypted · ML-KEM half holds'
-			: 'still encrypted';
+			? 'assumed unreadable · ML-KEM assumed to hold'
+			: 'assumed unreadable';
 	}
 
 	slider.addEventListener('input', () => paint(Number(slider.value)));
@@ -1140,6 +1149,10 @@ function renderFooter(): HTMLElement {
       <span class="footer-meta__sep" aria-hidden="true">·</span>
       <a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener">ML-KEM (FIPS 203)</a>
     </p>
+    <section id="further-reading" aria-labelledby="further-reading-heading">
+      <h2 id="further-reading-heading">Further reading</h2>
+      <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026</a> — shared policy and advisory notice, source links, and the OFFICIAL ACTION / REPORTED / NOT NAMED distinction.</p>
+    </section>
     <p class="footer-meta">
       Related demos:
       <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/" rel="noopener">crypto-lab-hybrid-wire</a>
@@ -1226,6 +1239,7 @@ export function mountApp(root: HTMLDivElement): void {
 	const { node: playground, controller } = renderPlayground();
 	main.append(
 		renderHero(),
+		renderCurveStatus(),
 		renderNav(),
 		playground,
 		renderTimeline(),

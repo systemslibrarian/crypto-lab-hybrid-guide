@@ -14,7 +14,7 @@ export const DECISION: DecisionStep[] = [
 	},
 	{
 		question: 'Is the post-quantum scheme young / recently standardised?',
-		yes: 'Hybrid hedges the risk — if the PQC scheme is later weakened, the classical half still protects you.',
+		yes: 'An analyzed hybrid can provide a classical fallback if the PQC component is weakened, but only while the classical component and the combiner assumptions still hold.',
 		no: 'Pure-PQ can be appropriate where policy and interoperability permit; a classical hedge adds complexity as well as a fallback assumption.',
 	},
 	{
@@ -144,6 +144,6 @@ export const HANDSHAKE_SIZES: HandshakeSize[] = [
 		name: 'Hybrid X25519MLKEM768',
 		bytes: 2336,
 		tone: 'hybrid',
-		note: 'X25519 + ML-KEM-768. About 3% larger than ML-KEM alone, with both safety nets in place.',
+		note: 'X25519 + ML-KEM-768. About 3% larger than ML-KEM alone; its hedge depends on the component and combiner assumptions.',
 	},
 ];

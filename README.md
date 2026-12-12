@@ -37,11 +37,36 @@ Generate a session from two simulated 32-byte inputs. Its 32-byte SHA-256 output
 - **X-Wing** — a general-purpose hybrid KEM specified in an individual Internet-Draft (revision 11, September 2026). Its IND-CCA analysis assumes a random oracle and relies on ML-KEM-768’s IND-CCA security and the gap-CDH assumption on Curve25519. The proof is specific to this construction. [Draft §6](https://datatracker.ietf.org/doc/html/draft-connolly-cfrg-xwing-kem-11#section-6).
 - **Cloudflare edge** — reported that roughly 38% of human HTTPS traffic on its network used hybrid post-quantum key exchange by March 2025.
 - **Signal PQXDH** — augments Signal's classical extended Diffie-Hellman with a post-quantum KEM for messaging key establishment.
-- **Harvest-now-decrypt-later defense** — organisations enable hybrids today so traffic recorded now cannot be decrypted later once large-scale quantum computers exist.
+- **Harvest-now-decrypt-later defense** — suitable hybrid or pure-PQ key establishment can protect recorded traffic against the assumed future quantum threat under its component and protocol assumptions. The lab’s future dates and visible component states are illustrative assumptions; they do not certify current curve security or override current migration guidance.
 
 ## Deployment guidance reviewed 18 October 2026
 
 [NCSC, 15 October 2026](https://www.ncsc.gov.uk/blogs/post-quantum-updates-to-our-tls-guidance), recommends both hybrid and pure-PQ TLS 1.3 configurations for general use and government OFFICIAL information. Hybrid RFC 10024 is published; the pure-PQ RFC is still pending, with stable library options available. This concerns key establishment, not post-quantum authentication. The visible decision guide links this source. Future timeline dates and the assumed quantum break are teaching scenarios, not forecasts or official deadlines; pure-PQ is not postponed to 2040. The illustrative engine remains unchanged.
+
+## Curve status · Dec 2026
+
+Reviewed **12 December 2026**. These entries record policy and advisory status. They do not disclose an attack.
+
+### OFFICIAL ACTION
+
+- **NSA · 2 December:** National Security Systems must accelerate their move to post-quantum cryptography. The advisory's inventory step flags elliptic curves other than **P-384 and P-521** for ECDH or ECDSA, and separately flags EdDSA and pairing-based cryptography. Those two exceptions apply to that inventory wording; they are not post-quantum protection. **RSA-3072 or P-384** are named as interim classical roots. [NSA press release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) · [advisory, §§1–3](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)
+- **Chrome · 3 December, clarified 11 December:** From **15 March 2027**, Chrome intends to reject chains to a **Chrome Root Store** root if **any CA key**, including an intermediate, uses **ECDSA P-256 (secp256r1)**. Affected sites will show a full-page certificate warning. Replacement chains must have no P-256 CA key; CNSA 1.0 compliance is preferred. **Leaf P-256 keys are encouraged to migrate but are not blocked by this rule. Locally trusted private PKIs are excluded.** Chrome recommends hybrid **X25519MLKEM768** and plans Merkle Tree Certificate support in early 2027. It identifies no specific finding behind this policy. [Chrome announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/) · [Root Program scope](https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o)
+- **Ethereum Foundation · 6 December:** “BN254 should now be treated as insecure, including against classical, non-quantum attackers.” The warning publishes no attack, cost, or security level. It states that Ethereum L1 and ordinary wallets are unaffected. [EF warning](https://blog.ethereum.org/2026/12/06/bn254-security-warning)
+
+### REPORTED
+
+The **New York Times** reported on 7 December that an unnamed source described a weakness in a weaker form of elliptic-curve cryptography. The curve was not named. Neither AI lab has confirmed that detail. [Original report](https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html) · [NYT reporting republished by the Inquirer, 8 December](https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html)
+
+### NOT NAMED
+
+**Anthropic and OpenAI's 5 December joint statement** says tests of unreleased models found weaknesses in some internet cryptography. It names no affected curve or algorithm. **secp256k1 and BLS12-381 are not named as affected curves in that statement or the EF warning.** “Not named” is not a security guarantee. [Joint statement](https://www.anthropic.com/news/joint-statement-cryptography)
+
+The page presents this dated notice with a keyboard-accessible dismiss button. Dismissal lasts for the current page view; reloading shows it again. Its shared source remains available in Further reading. The modeled combiner and timeline assumptions are unchanged.
+
+## Further reading
+
+- [Curve status · Dec 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — shared notice and source verification, using OFFICIAL ACTION / REPORTED / NOT NAMED.
+- [Chrome announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/) — current hybrid recommendation and CA-key policy.
 
 ## How to Run Locally
 
