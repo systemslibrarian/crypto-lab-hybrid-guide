@@ -107,7 +107,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
 		classical: 'broken',
 		pq: 'safe',
 		label: 'Assumed quantum break for this scenario',
-		detail: 'Quantum computers exist today. This Q-Day scenario assumes a much larger, fault-tolerant machine breaks the classical component while ML-KEM remains secure. Suitable hybrid and pure-PQ key establishment retain confidentiality under that assumption; classical-only recordings are exposed.',
+		detail: 'Quantum computers exist today. A fault-tolerant machine can still be too small or slow to break a real key exchange. This Q-Day scenario assumes that the classical exchange fails while ML-KEM remains secure. Suitable hybrid and pure-PQ key establishment retain confidentiality under that assumption; classical-only recordings are exposed.',
 	},
 	{
 		year: 2040,
