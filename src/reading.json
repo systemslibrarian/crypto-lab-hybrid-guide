@@ -1,0 +1,26 @@
+[
+  {
+    "label": "ML-KEM component specification",
+    "citation": "National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024.",
+    "doi": "10.6028/NIST.FIPS.203",
+    "catalogId": "CL11489",
+    "checkedUtc": "2026-12-21",
+    "note": "The standardized KEM discussed in the guide; this reference does not make simulated component inputs a standards implementation."
+  },
+  {
+    "label": "X25519 component specification",
+    "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+    "doi": "10.17487/RFC7748",
+    "catalogId": "CL18696",
+    "checkedUtc": "2026-12-21",
+    "note": "The function and encoding reference for the real-X25519 exhibit."
+  },
+  {
+    "label": "Transition planning",
+    "citation": "Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026.",
+    "doi": "10.6028/NIST.IR.8547",
+    "catalogId": "CL13074",
+    "checkedUtc": "2026-12-21",
+    "note": "The final NIST report for the guide’s migration context."
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "checkedUtc": "2026-12-21T13:33:30.039242+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL11489",
+      "catalogRowAtCheck": 35055,
+      "doi": "10.6028/NIST.FIPS.203",
+      "crossrefDoi": "10.6028/nist.fips.203",
+      "title": "Module-lattice-based key-encapsulation mechanism standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2024",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/203/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.203",
+      "note": null
+    },
+    {
+      "catalogId": "CL18696",
+      "catalogRowAtCheck": 43729,
+      "doi": "10.17487/RFC7748",
+      "crossrefDoi": "10.17487/rfc7748",
+      "title": "Elliptic Curves for Security",
+      "authors": [
+        "A. Langley",
+        "M. Hamburg",
+        "S. Turner"
+      ],
+      "year": "2016",
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc7748",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7748",
+      "note": null
+    },
+    {
+      "catalogId": "CL13074",
+      "catalogRowAtCheck": 36889,
+      "doi": "10.6028/NIST.IR.8547",
+      "crossrefDoi": "10.6028/nist.ir.8547",
+      "title": "Transition to Post-Quantum Cryptography Standards",
+      "authors": [
+        "Dustin Moody",
+        "Ray Perlner",
+        "Andrew Regenscheid",
+        "Angela Robinson",
+        "David Cooper"
+      ],
+      "editors": [],
+      "year": 2026,
+      "publisher": "National Institute of Standards and Technology",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.IR.8547",
+      "crossrefAuthors": [
+        "Andrew Regenscheid"
+      ],
+      "authorSource": "Official NIST landing page and final PDF title pages 1–2",
+      "officialPdfSource": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+      "officialPdfPages": 34,
+      "officialPdfSha256": "3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280",
+      "bibliographicDiscrepancy": "Crossref lists only Andrew Regenscheid. The official final PDF and NIST landing page list all five authors; the visible citation follows that complete publisher byline."
+    }
+  ]
+}

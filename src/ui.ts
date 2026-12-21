@@ -1149,8 +1149,8 @@ function renderFooter(): HTMLElement {
       <span class="footer-meta__sep" aria-hidden="true">·</span>
       <a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener">ML-KEM (FIPS 203)</a>
     </p>
-    <section id="further-reading" aria-labelledby="further-reading-heading">
-      <h2 id="further-reading-heading">Further reading</h2>
+    <section id="curve-status-sources" aria-labelledby="curve-status-sources-heading">
+      <h2 id="curve-status-sources-heading">Curve status sources</h2>
       <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026</a> — shared policy and advisory notice, source links, and the OFFICIAL ACTION / REPORTED / NOT NAMED distinction.</p>
     </section>
     <p class="footer-meta">
