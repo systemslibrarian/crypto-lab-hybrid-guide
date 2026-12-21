@@ -61,9 +61,9 @@ The **New York Times** reported on 7 December that an unnamed source described a
 
 **Anthropic and OpenAI's 5 December joint statement** says tests of unreleased models found weaknesses in some internet cryptography. It names no affected curve or algorithm. **secp256k1 and BLS12-381 are not named as affected curves in that statement or the EF warning.** “Not named” is not a security guarantee. [Joint statement](https://www.anthropic.com/news/joint-statement-cryptography)
 
-The page presents this dated notice with a keyboard-accessible dismiss button. Dismissal lasts for the current page view; reloading shows it again. Its shared source remains available in Further reading. The modeled combiner and timeline assumptions are unchanged.
+The page presents this dated notice with a keyboard-accessible dismiss button. Dismissal lasts for the current page view; reloading shows it again. Its shared source remains available under Curve status sources. The modeled combiner and timeline assumptions are unchanged.
 
-## Further reading
+## Curve status sources
 
 - [Curve status · Dec 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — shared notice and source verification, using OFFICIAL ACTION / REPORTED / NOT NAMED.
 - [Chrome announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/) — current hybrid recommendation and CA-key policy.
