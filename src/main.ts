@@ -8,7 +8,7 @@ import {
 	assess,
 	bytesToHex,
 } from './engine.ts';
-import { mountApp } from './ui.ts';
+import { mountApp, mountScopeNote } from './ui.ts';
 import { mountContext } from './context-ui.ts';
 
 (async function selfTest() {
@@ -36,6 +36,8 @@ import { mountContext } from './context-ui.ts';
 
 mountApp(document.querySelector<HTMLDivElement>('#app')!);
 mountContext();
+// The scope note closes <main>, after the last exhibit (the real-X25519 one).
+mountScopeNote();
 
 (function initThemeToggle() {
 	const button = document.getElementById('theme-toggle') as HTMLButtonElement | null;

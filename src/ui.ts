@@ -69,12 +69,15 @@ export function toast(message: string, tone: 'info' | 'ok' | 'warn' = 'info'): v
 	}, 2200);
 }
 
-// --- sticky section navigation --------------------------------------------
+// --- exhibit strip ---------------------------------------------------------
 interface SectionAnchor {
 	id: string;
 	label: string;
 }
 
+// One cell per exhibit, in page order. The targets are the exhibits' existing
+// heading ids (shared links keep working) and the real-X25519 section, which
+// context-ui.ts appends to <main> after the others.
 const SECTIONS: SectionAnchor[] = [
 	{ id: 'playground-heading', label: 'Combiner' },
 	{ id: 'timeline-heading', label: 'Timeline' },
@@ -83,36 +86,41 @@ const SECTIONS: SectionAnchor[] = [
 	{ id: 'decision-heading', label: 'Decide' },
 	{ id: 'deployments-heading', label: 'In Production' },
 	{ id: 'pitfalls-heading', label: 'Practice' },
+	{ id: 'real-context', label: 'Real X25519' },
 ];
 
 function renderNav(): HTMLElement {
-	const nav = el('nav', 'section-nav');
-	nav.setAttribute('aria-label', 'On-page navigation');
+	const nav = el('nav', 'exhibit-strip');
+	nav.setAttribute('aria-label', 'Exhibits');
 	nav.innerHTML = `
-    <ol class="section-nav__list">
+    <ol role="list">
       ${SECTIONS.map(
-				(s) =>
-					`<li><a class="section-nav__link" href="#${s.id}" data-target="${s.id}">${s.label}</a></li>`,
+				(s, i) =>
+					`<li><a class="exhibit-strip-item" href="#${s.id}" data-target="${s.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${s.label}</a></li>`,
 			).join('')}
     </ol>
   `;
 	nav.addEventListener('click', (event) => {
 		const target = event.target as HTMLElement;
-		const link = target.closest('a.section-nav__link') as HTMLAnchorElement | null;
+		const link = target.closest('a.exhibit-strip-item') as HTMLAnchorElement | null;
 		if (!link) return;
 		const id = link.dataset.target;
 		if (!id) return;
 		const node = document.getElementById(id);
 		if (!node) return;
 		event.preventDefault();
+		// Headings already carry tabindex="-1"; the real-X25519 section gets it
+		// here so keyboard focus follows the jump. The exhibit's own top, not
+		// its heading, lands just under the sticky top bar (scroll-margin-top).
+		if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '-1');
 		node.focus({ preventScroll: true });
-		node.scrollIntoView({ block: 'start', behavior: 'smooth' });
+		(node.closest('section') ?? node).scrollIntoView({ block: 'start', behavior: 'smooth' });
 	});
 
-	// Active-link tracking via IntersectionObserver
+	// Mark the exhibit in view with aria-current via IntersectionObserver.
 	queueMicrotask(() => {
 		const links = new Map<string, HTMLAnchorElement>();
-		nav.querySelectorAll<HTMLAnchorElement>('a.section-nav__link').forEach((a) => {
+		nav.querySelectorAll<HTMLAnchorElement>('a.exhibit-strip-item').forEach((a) => {
 			const id = a.dataset.target;
 			if (id) links.set(id, a);
 		});
@@ -125,9 +133,9 @@ function renderNav(): HTMLElement {
 			(entries) => {
 				entries.forEach((entry) => {
 					if (entry.isIntersecting) {
-						links.forEach((a) => a.classList.remove('is-active'));
+						links.forEach((a) => a.removeAttribute('aria-current'));
 						const a = links.get((entry.target as HTMLElement).id);
-						if (a) a.classList.add('is-active');
+						if (a) a.setAttribute('aria-current', 'true');
 					}
 				});
 			},
@@ -1134,9 +1142,13 @@ function renderPitfalls(): HTMLElement {
 	return section;
 }
 
-function renderFooter(): HTMLElement {
-	const footer = el('footer', 'lab-section lab-section--footer reveal');
-	footer.innerHTML = `
+// The scope note and source links that sat in the old page footer. They belong
+// to the exhibits, so they close <main>; main.ts appends this after the
+// real-X25519 exhibit. Further reading, Related demos and the verse follow
+// <main> in index.html.
+export function mountScopeNote(): void {
+	const note = el('div', 'lab-scope');
+	note.innerHTML = `
     <p class="section-footnote">
       The combiner uses real SHA-256 over simulated 32-byte component secrets to illustrate the
       construction; production hybrids like X-Wing use ML-KEM-768, X25519, and SHA3-256 with a
@@ -1153,21 +1165,8 @@ function renderFooter(): HTMLElement {
       <h2 id="curve-status-sources-heading">Curve status sources</h2>
       <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026</a> — shared policy and advisory notice, source links, and the OFFICIAL ACTION / REPORTED / NOT NAMED distinction.</p>
     </section>
-    <p class="footer-meta">
-      Related demos:
-      <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/" rel="noopener">crypto-lab-hybrid-wire</a>
-      <span class="footer-meta__sep" aria-hidden="true">·</span>
-      <a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/" rel="noopener">crypto-lab-pq-tls-handshake</a>
-      <span class="footer-meta__sep" aria-hidden="true">·</span>
-      <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/" rel="noopener">crypto-lab-kyber-vault</a>
-      <span class="footer-meta__sep" aria-hidden="true">·</span>
-      <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-sign/" rel="noopener">crypto-lab-hybrid-sign</a>
-      <span class="footer-meta__sep" aria-hidden="true">·</span>
-      <a href="https://systemslibrarian.github.io/crypto-lab-pq-rotation/" rel="noopener">crypto-lab-pq-rotation</a>
-    </p>
-    <p class="scripture">“So whether you eat or drink or whatever you do, do it all for the glory of God.” — 1 Corinthians 10:31</p>
   `;
-	return footer;
+	document.querySelector('main')!.append(note);
 }
 
 // --- reveal-on-scroll ------------------------------------------------------
@@ -1231,16 +1230,16 @@ function initShortcuts(controller: PlaygroundController): void {
 }
 
 export function mountApp(root: HTMLDivElement): void {
-	const shell = el('div', 'page-shell');
-	// The lab's own content is a <main> landmark; the footer stays a sibling of
-	// it (still inside .page-shell) so it keeps its implicit contentinfo role,
-	// which a <footer> nested inside <main> would lose.
+	// The lab's own content is a <main> landmark inside #app. index.html wraps
+	// #app, Further reading, Related demos and the scripture footer in one
+	// .page-shell column, so the footer stays a sibling of <main> and keeps its
+	// implicit contentinfo role.
 	const main = el('main', 'lab-main');
 	const { node: playground, controller } = renderPlayground();
 	main.append(
 		renderHero(),
-		renderCurveStatus(),
 		renderNav(),
+		renderCurveStatus(),
 		playground,
 		renderTimeline(),
 		renderHandshake(),
@@ -1249,8 +1248,7 @@ export function mountApp(root: HTMLDivElement): void {
 		renderDeployments(),
 		renderPitfalls(),
 	);
-	shell.append(main, renderFooter());
-	root.appendChild(shell);
-	initReveal(shell);
+	root.appendChild(main);
+	initReveal(main);
 	initShortcuts(controller);
 }

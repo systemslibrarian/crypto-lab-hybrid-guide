@@ -87,13 +87,6 @@ npm run dev      # local dev server
 npm run build    # type-check + production build to dist/
 ```
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
-
 ## Real public-context binding
 
 A separate experiment executes the inverse-coordinate construction from
@@ -147,3 +140,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [PQ Rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

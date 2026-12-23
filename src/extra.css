@@ -8,46 +8,55 @@
 .vs-chip--ok { background-color: color-mix(in oklab, var(--accent-4) 18%, transparent); color: var(--accent-4); border-color: var(--accent-4); }
 .vs-chip--bad { background-color: var(--warning-bg); color: var(--accent-2); border-color: var(--warning-border); }
 
-/* --- sticky in-page nav --- */
-.section-nav {
-  position: sticky;
-  top: 8px;
-  z-index: 20;
-  margin: 18px 0 0;
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background-color: color-mix(in oklab, var(--panel-strong) 90%, transparent);
-  backdrop-filter: blur(14px);
-  box-shadow: var(--shadow);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.section-nav__list {
-  display: flex;
-  gap: 6px;
-  list-style: none;
-  padding: 0;
+/* --- exhibit strip (shared layout): one row of numbered cells on a desktop, two columns on a phone ---
+   --strip-line is the cell boundary: the lab's control-border colour (--line-strong), which reaches 3:1
+   against the page and against a cell, hovered or not. Each cell draws its own top and left line; the
+   list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--line-strong); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
   margin: 0;
-  white-space: nowrap;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-.section-nav__link {
-  display: inline-flex;
-  align-items: center;
-  /* >=44px tap target (WCAG 2.5.5) */
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  color: var(--ink-soft);
-  font-size: 0.86rem;
-  font-weight: 600;
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--panel-strong);
+  color: var(--ink);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
   text-decoration: none;
-  transition: background 180ms ease, color 180ms ease;
+  cursor: pointer;
 }
-.section-nav__link:hover { background-color: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--ink-strong); }
-.section-nav__link.is-active {
-  background-color: var(--mono-block-bg);
-  color: var(--mono-block-fg);
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--ink-soft); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel-strong)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* --- hero extras --- */
@@ -1051,8 +1060,6 @@
 .trait-list--good li::before { content: '\2713'; color: var(--accent-4); }
 .trait-list--bad li::before { content: '\26A0'; color: var(--accent-3); }
 
-.scripture { margin: 18px 0 0; color: var(--ink-soft); font-style: italic; line-height: 1.6; }
-
 .footer-meta__sep { color: var(--ink-soft); margin: 0 8px; }
 
 /* --- toast notifications --- */
@@ -1106,9 +1113,6 @@
 }
 
 @media (max-width: 720px) {
-  .section-nav { border-radius: 18px; }
-  .section-nav__link { padding: 8px 12px; font-size: 0.82rem; }
-
   .kbd-hint { display: none; }
 
   .combiner-flow { grid-template-columns: 1fr; }
@@ -1141,6 +1145,8 @@
 .cl-hero-why-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--ink);}
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;color:var(--ink);}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
+/* A strip link scrolls the exhibit's top just under the sticky top bar (63px). */
+.lab-section { scroll-margin-top: 72px; }
 #real-context { margin-top: 2rem; min-width: 0; }
 #real-context p { line-height: 1.6; }
 #real-context select { display: block; width: 100%; max-width: 100%; margin: .6rem 0 1rem; min-height: 44px; padding: 10px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--input-bg); color: var(--ink-strong); font: inherit; }
@@ -1155,7 +1161,7 @@
 #context-bytes { white-space: pre-wrap; overflow-wrap: anywhere; }
 .context-scroll { overflow-x: auto; }
 
-/* Dated advisory copy stays available on reload; its sources remain in the footer. */
+/* Dated advisory copy stays available on reload; its sources remain in the scope note that closes <main>. */
 .curve-status {
   margin-top: 26px; padding: 28px; border: 1px solid var(--line); border-radius: 28px;
   background-color: var(--panel); box-shadow: var(--shadow);
@@ -1168,3 +1174,10 @@
 .curve-status ul { padding-left: 1.4rem; }
 .curve-status button { min-height: 44px; max-width: 100%; white-space: normal; }
 @media (max-width: 720px) { .curve-status { padding: 22px; } }
+
+/* The scope note and source links that closed the old footer now close <main>, with the old footer's look. */
+.lab-scope { margin-top: 26px; padding: 28px; border: 1px dashed var(--line); border-radius: 28px; }
+.lab-scope h2 { margin: 0; color: var(--ink-strong); font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.15; }
+#curve-status-sources { margin-top: 1.5rem; }
+@media (max-width: 720px) { .lab-scope { padding: 22px; } }
+@media (forced-colors: active) { .lab-scope { border: 1px solid CanvasText; } }
