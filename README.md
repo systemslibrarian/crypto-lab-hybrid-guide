@@ -77,14 +77,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-hybrid-wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) — the same X25519 + ML-KEM-768 hybrid driving an end-to-end encrypted session.
-- [crypto-lab-pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) — the X25519MLKEM768 hybrid inside a real TLS 1.3 key schedule.
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM (FIPS 203), the post-quantum half of the combiner.
-- [crypto-lab-hybrid-sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) — the same defense-in-depth idea applied to signatures.
-- [crypto-lab-pq-rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/) — planning the hybrid X.509 / CNSA 2.0 migration this guide motivates.
-
 ## Tech
 
 Vite + TypeScript, zero runtime dependencies. `src/engine.ts` implements the KEM combiners (real SHA-256 via Web Crypto) and bounded recovery observations; `src/data.ts` holds the decision guide, deployments, and pitfalls; `src/ui.ts` is the interactive playground. Dark mode throughout.
@@ -129,10 +121,29 @@ then restore the exact source and baseline bundle.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **ML-KEM component specification.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The standardized KEM discussed in the guide; this reference does not make simulated component inputs a standards implementation.
 - **X25519 component specification.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The function and encoding reference for the real-X25519 exhibit.
+- **Original analysis of KEM combiners.** Federico Giacon, Felix Heuer, Bertram Poettering. KEM Combiners. Public-Key Cryptography – PKC 2018, Springer, 2018, pp. 190–218. [doi:10.1007/978-3-319-76578-5_7](https://doi.org/10.1007/978-3-319-76578-5_7). Builds one KEM from several so that it stays secure while any ingredient does, and shows that a parallel combiner whose core function is a split-key pseudorandom function keeps IND-CCA security if one ingredient KEM has it; this is the split-key construction the decision guide asks for in place of the toy hashes of The Combiner.
+- **Original X-Wing paper.** Manuel Barbosa, Deirdre Connolly, João Diogo Duarte, Aaron Kaiser, Peter Schwabe, Karolin Varner, Bas Westerbaan. X-Wing: The Hybrid KEM You’ve Been Looking For. IACR Communications in Cryptology 1(1), 2024. [doi:10.62056/a3qj89n4e](https://doi.org/10.62056/a3qj89n4e). Introduces X-Wing, a hybrid KEM built from X25519 and ML-KEM-768, and proves it IND-CCA secure if the strong Diffie-Hellman assumption holds for X25519, or if ML-KEM-768 is IND-CCA secure and SHA3-256 is a secure pseudorandom function, stressing that the proof depends on those concrete choices; the lab’s custom bound hash is only inspired by X-Wing and carries no such proof.
+- **Binding properties and re-encapsulation attacks.** Cas Cremers, Alexander Dax, Niklas Medinger. Keeping Up with the KEMs: Stronger Security Notions for KEMs and Automated Analysis of KEM-based Protocols. ACM SIGSAC Conference on Computer and Communications Security (CCS), ACM, 2024, pp. 1046–1060. [doi:10.1145/3658644.3670283](https://doi.org/10.1145/3658644.3670283). Defines binding properties, which say which other values a KEM’s outputs uniquely determine, and identifies a class of attacks it calls re-encapsulation attacks; the transcript-binding experiment and the real-X25519 exhibit compute what an unbound derived key looks like, without carrying out such an attack.
+- **Quantum algorithm for discrete logarithms.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484–1509. [doi:10.1137/S0097539795293172](https://doi.org/10.1137/S0097539795293172). Gives polynomial-time algorithms for factoring and discrete logarithms on a hypothetical quantum computer; it is why the timeline’s Q-Day scenario assumes the classical X25519 exchange fails while ML-KEM holds, leaving classical-only recordings exposed.
+- **Timing attack on Kyber implementations.** Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), pp. 209–234. [doi:10.46586/tches.v2025.i2.209-234](https://doi.org/10.46586/tches.v2025.i2.209-234). Recovers Kyber secret keys within minutes to hours from secret-dependent division timings in several implementations of the scheme standardized as ML-KEM, including the official reference code; a post-quantum component can fail through its implementation, one way the “PQ secret supplied” scenario of The Combiner can arise.
 - **Transition planning.** Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. [doi:10.6028/NIST.IR.8547](https://doi.org/10.6028/NIST.IR.8547). The final NIST report for the guide’s migration context.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/)
+- [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+- [Hybrid Sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/)
+- [PQ Rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/)
+
+<!-- END GENERATED RELATED DEMOS -->

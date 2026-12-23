@@ -63,6 +63,105 @@
       "officialPdfPages": 34,
       "officialPdfSha256": "3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280",
       "bibliographicDiscrepancy": "Crossref lists only Andrew Regenscheid. The official final PDF and NIST landing page list all five authors; the visible citation follows that complete publisher byline."
+    },
+    {
+      "catalogId": "EP2018-0024",
+      "doi": "10.1007/978-3-319-76578-5_7",
+      "title": "KEM Combiners",
+      "authors": [
+        "Federico Giacon",
+        "Felix Heuer",
+        "Bertram Poettering"
+      ],
+      "year": 2018,
+      "venue": "Public-Key Cryptography – PKC 2018",
+      "publisher": "Springer Science+Business Media",
+      "pages": "190–218",
+      "citation": "Federico Giacon, Felix Heuer, Bertram Poettering. KEM Combiners. Public-Key Cryptography – PKC 2018, Springer, 2018, pp. 190–218.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-76578-5_7",
+      "abstractNote": "OpenAlex holds no abstract for this DOI. The note follows the abstract of Millerjord, Stebila and Steckel, Split-key PRFs and Extended Hybrid Security for KEM Combiners (doi:10.62056/ah890lmol), which states this paper's result.",
+      "abstractSource": "https://api.openalex.org/works/doi:10.62056/ah890lmol"
+    },
+    {
+      "catalogId": "CL202",
+      "doi": "10.62056/a3qj89n4e",
+      "title": "X-Wing: The Hybrid KEM You’ve Been Looking For",
+      "authors": [
+        "Manuel Barbosa",
+        "Deirdre Connolly",
+        "João Diogo Duarte",
+        "Aaron Kaiser",
+        "Peter Schwabe",
+        "Karolin Varner",
+        "Bas Westerbaan"
+      ],
+      "year": 2024,
+      "venue": "IACR Communications in Cryptology 1(1)",
+      "publisher": "International Association for Cryptologic Research",
+      "citation": "Manuel Barbosa, Deirdre Connolly, João Diogo Duarte, Aaron Kaiser, Peter Schwabe, Karolin Varner, Bas Westerbaan. X-Wing: The Hybrid KEM You’ve Been Looking For. IACR Communications in Cryptology 1(1), 2024.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.62056/a3qj89n4e",
+      "bibliographicDiscrepancy": "OpenAlex and the catalog row give the title as \"X-Wing\"; the full title with its subtitle is that of the same authors' ePrint 2024/039 (catalog CL11256)."
+    },
+    {
+      "catalogId": "CL8519",
+      "doi": "10.1145/3658644.3670283",
+      "title": "Keeping Up with the KEMs: Stronger Security Notions for KEMs and Automated Analysis of KEM-based Protocols",
+      "authors": [
+        "Cas Cremers",
+        "Alexander Dax",
+        "Niklas Medinger"
+      ],
+      "year": 2024,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2024)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "1046–1060",
+      "citation": "Cas Cremers, Alexander Dax, Niklas Medinger. Keeping Up with the KEMs: Stronger Security Notions for KEMs and Automated Analysis of KEM-based Protocols. ACM SIGSAC Conference on Computer and Communications Security (CCS), ACM, 2024, pp. 1046–1060.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3658644.3670283",
+      "bibliographicDiscrepancy": "The catalog row dates the paper 2023 (ePrint 2023/1933); OpenAlex dates the CCS version 2024."
+    },
+    {
+      "catalogId": "ARX-quant-ph-9508027v2",
+      "doi": "10.1137/S0097539795293172",
+      "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+      "authors": [
+        "Peter W. Shor"
+      ],
+      "year": 1997,
+      "venue": "SIAM Journal on Computing 26(5)",
+      "publisher": "Society for Industrial and Applied Mathematics",
+      "pages": "1484–1509",
+      "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484–1509.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/S0097539795293172",
+      "bibliographicDiscrepancy": "The catalog row (arXiv quant-ph/9508027v2) dates the paper 1996; OpenAlex dates the SIAM journal version 1997."
+    },
+    {
+      "catalogId": "CL174",
+      "doi": "10.46586/tches.v2025.i2.209-234",
+      "title": "KyberSlash: Exploiting secret-dependent division timings in Kyber implementations",
+      "authors": [
+        "Daniel J. Bernstein",
+        "Karthikeyan Bhargavan",
+        "Shivam Bhasin",
+        "Anupam Chattopadhyay",
+        "Tee Kiah Chia",
+        "Matthias J. Kannwischer",
+        "Franziskus Kiefer",
+        "Thales Bandiera Paiva",
+        "Prasanna Ravi",
+        "Goutam Tamvada"
+      ],
+      "year": 2025,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2)",
+      "publisher": "International Association for Cryptologic Research",
+      "pages": "209–234",
+      "citation": "Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), pp. 209–234.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2025.i2.209-234",
+      "bibliographicDiscrepancy": "The catalog row dates the paper 2024 (ePrint); OpenAlex dates the TCHES issue 2025."
     }
   ]
 }
