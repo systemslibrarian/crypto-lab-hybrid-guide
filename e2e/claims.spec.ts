@@ -79,12 +79,12 @@ test.describe('Hybrid-KEM implementation study note (ePrint 2026/3182)', () => {
     expect(breakWordingNearPrimitive(await noteText(page))).toEqual([]);
   });
 
-  test('(e) lab outputs and the exhibit results are unchanged apart from the note', async ({ page }) => {
+  test('(e) lab outputs and the exhibit results are unchanged apart from the note and the Challenge link', async ({ page }) => {
     const baseline = JSON.parse(readFileSync(join(here, 'claims-baseline.json'), 'utf8'));
     await page.goto('./');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(800);
-    const visible = String(await page.evaluate(`document.getElementById('${ID}')?.remove(), document.body.innerText`));
+    const visible = String(await page.evaluate(`document.getElementById('${ID}')?.remove(), document.querySelector('.challenge-callout')?.remove(), document.body.innerText`));
     const all = String(await page.evaluate(`document.body.textContent`));
     const sha = (s: string) => createHash('sha256').update(snap(s)).digest('hex');
     expect(sha(visible)).toBe(baseline.sha256);

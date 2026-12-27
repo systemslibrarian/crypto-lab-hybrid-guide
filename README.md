@@ -22,6 +22,8 @@ Generate a session from two simulated 32-byte inputs. Its 32-byte SHA-256 output
 
 **Run transcript-binding experiment** explicitly assumes the same component secrets with distinct public binding inputs. The unbound hash ignores that input and produces equal keys; the custom bound hash produces different keys for the chosen pair. The fixture supplies the equal-secret premise rather than generating real KEM ciphertexts. Key equality does not prove an attacker can obtain a secret, and differing keys do not prove robust-combiner security. The rest of the page offers a decision guide, deployment context and migration considerations.
 
+The Challenge for this topic is in [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/#challenge): students write Python that predicts which recorded sessions an attacker can decrypt. The link stands directly under the title of this page.
+
 ## What Can Go Wrong
 
 - **Treating hybrid as mandatory** — an analyzed hybrid can preserve a classical hedge under its specific assumptions, but suitable pure-PQ TLS is also recommended by NCSC. Choose according to protocol, policy and interoperability; component security bits do not add together.

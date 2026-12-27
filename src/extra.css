@@ -8,6 +8,10 @@
 .vs-chip--ok { background-color: color-mix(in oklab, var(--accent-4) 18%, transparent); color: var(--accent-4); border-color: var(--accent-4); }
 .vs-chip--bad { background-color: var(--warning-bg); color: var(--accent-2); border-color: var(--warning-border); }
 
+/* The link to the Challenge in Hybrid Wire, directly under the hero. */
+.challenge-callout { margin: 0 0 1.25rem; padding: .8rem 1rem; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel); }
+.challenge-callout a { font-weight: 700; }
+
 /* --- exhibit strip (shared layout): one row of numbered cells on a desktop, two columns on a phone ---
    --strip-line is the cell boundary: the lab's control-border colour (--line-strong), which reaches 3:1
    against the page and against a cell, hovered or not. Each cell draws its own top and left line; the

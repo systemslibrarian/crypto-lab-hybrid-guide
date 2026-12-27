@@ -69,6 +69,19 @@ export function toast(message: string, tone: 'info' | 'ok' | 'warn' = 'info'): v
 	}, 2200);
 }
 
+// --- Challenge callout -----------------------------------------------------
+// The Challenge for this topic lives in Hybrid Wire: the same question, asked about real X25519
+// and ML-KEM-768 sessions. This page only links to it. The first sign is the target emoji.
+function renderChallengeCallout(): HTMLElement {
+	const callout = el('aside', 'challenge-callout');
+	callout.setAttribute('aria-label', 'Student challenge');
+	const link = el('a');
+	link.href = 'https://systemslibrarian.github.io/crypto-lab-hybrid-wire/#challenge';
+	link.textContent = '\u{1F3AF} Challenge \u2014 try it in Hybrid Wire \u2192';
+	callout.append(link);
+	return callout;
+}
+
 // --- exhibit strip ---------------------------------------------------------
 interface SectionAnchor {
 	id: string;
@@ -1238,6 +1251,7 @@ export function mountApp(root: HTMLDivElement): void {
 	const { node: playground, controller } = renderPlayground();
 	main.append(
 		renderHero(),
+		renderChallengeCallout(),
 		renderNav(),
 		renderCurveStatus(),
 		playground,
