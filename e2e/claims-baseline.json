@@ -1,10 +1,10 @@
 {
-  "capturedFrom": "Page text after the size-panel rewording (31 December 2026): the hybrid size lede now calls the key-share bytes 'the most visible wire-format cost', and the lesson gives the 3% as 64 bytes over ML-KEM-768 alone and says it is the key-share cost only, not latency, complexity or interoperability. Captured from both builds: the pre-edit build (071b7a0) reproduced the previous hashes exactly, and those two sentences are the only text difference. Earlier: Page text after the shared layout (23 December 2026): numbered exhibit strip before the curve notice, the old footer's scope note and source links at the end of <main>, the eight-entry generated Further reading, the generated Related demos and the standard verse footer; #hybrid-impl-study removed. The exhibit copy is unchanged; the previous hashes predate the Further reading list added on 21 December. contextCases unchanged from main @ 8490751 (8 December pre-edit build); transcript-binding exhibit run for each case.",
+  "capturedFrom": "Page text after the size-panel rewording (31 December 2026): the hybrid size lede now calls the key-share bytes 'the most visible wire-format cost', and the lesson gives the 3% as 64 bytes over ML-KEM-768 alone and says it is the key-share cost only, not latency, complexity or interoperability. Captured from both builds: the pre-edit build (071b7a0) reproduced the previous hashes exactly, and those two sentences are the only text difference. Earlier: Page text after the shared layout (23 December 2026): numbered exhibit strip before the curve notice, the old footer's scope note and source links at the end of <main>, the eight-entry generated Further reading, the generated Related demos and the standard verse footer; #hybrid-impl-study removed. The exhibit copy is unchanged; the previous hashes predate the Further reading list added on 21 December. contextCases unchanged from main @ 8490751 (8 December pre-edit build); transcript-binding exhibit run for each case. Re-recorded 31 December 2026 for the updated curve status notice (two 30 December entries, the review date and one sentence under NOT NAMED). Undoing only those edits in the rendered page reproduced both previous hashes, kept under \"previous\".",
   "capturedAt": "2026-12-31",
-  "sha256": "aed2a5dd25ec86b471bdc0fcf300511bfa88cb3894aba20dfb576e71f11b7004",
-  "length": 19078,
-  "textContentSha256": "26203f93e7070eeb8ffc06b15ad80428aa2778cbe5244e700b5288bf5561d756",
-  "textContentLength": 23075,
+  "sha256": "95af500227216ecbf28833f68f8fb09ee2709ff6e726a3e78c340e3da35542c3",
+  "length": 20213,
+  "textContentSha256": "0bd583396bae929321af631537ad952c50e77a72d05ebfc99b38bd8e324b2983",
+  "textContentLength": 24210,
   "contextCases": {
     "same": {
       "rows": [
@@ -36,5 +36,12 @@
       ],
       "status": "Control complete. Read the computed equality checks below; this control alone does not establish security."
     }
+  },
+  "previous": {
+    "capturedAt": "2026-12-31",
+    "sha256": "aed2a5dd25ec86b471bdc0fcf300511bfa88cb3894aba20dfb576e71f11b7004",
+    "length": 19078,
+    "textContentSha256": "26203f93e7070eeb8ffc06b15ad80428aa2778cbe5244e700b5288bf5561d756",
+    "textContentLength": 23075
   }
 }
