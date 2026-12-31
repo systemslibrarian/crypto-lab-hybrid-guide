@@ -1,10 +1,10 @@
 {
-  "capturedFrom": "Page text after the shared layout (23 December 2026): numbered exhibit strip before the curve notice, the old footer's scope note and source links at the end of <main>, the eight-entry generated Further reading, the generated Related demos and the standard verse footer; #hybrid-impl-study removed. The exhibit copy is unchanged; the previous hashes predate the Further reading list added on 21 December. contextCases unchanged from main @ 8490751 (8 December pre-edit build); transcript-binding exhibit run for each case.",
-  "capturedAt": "2026-12-23",
-  "sha256": "feab9d51ce657854aa594ecb533fe56b57efcb02f7e3904e6b828fe2c3f68b73",
-  "length": 18937,
-  "textContentSha256": "33fd92e72ea6d7785e69ad0e12ec406d43fd3f32b70d60cc50ff462481548d3c",
-  "textContentLength": 22934,
+  "capturedFrom": "Page text after the size-panel rewording (31 December 2026): the hybrid size lede now calls the key-share bytes 'the most visible wire-format cost', and the lesson gives the 3% as 64 bytes over ML-KEM-768 alone and says it is the key-share cost only, not latency, complexity or interoperability. Captured from both builds: the pre-edit build (071b7a0) reproduced the previous hashes exactly, and those two sentences are the only text difference. Earlier: Page text after the shared layout (23 December 2026): numbered exhibit strip before the curve notice, the old footer's scope note and source links at the end of <main>, the eight-entry generated Further reading, the generated Related demos and the standard verse footer; #hybrid-impl-study removed. The exhibit copy is unchanged; the previous hashes predate the Further reading list added on 21 December. contextCases unchanged from main @ 8490751 (8 December pre-edit build); transcript-binding exhibit run for each case.",
+  "capturedAt": "2026-12-31",
+  "sha256": "aed2a5dd25ec86b471bdc0fcf300511bfa88cb3894aba20dfb576e71f11b7004",
+  "length": 19078,
+  "textContentSha256": "26203f93e7070eeb8ffc06b15ad80428aa2778cbe5244e700b5288bf5561d756",
+  "textContentLength": 23075,
   "contextCases": {
     "same": {
       "rows": [
