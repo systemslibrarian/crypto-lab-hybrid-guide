@@ -894,7 +894,7 @@ function renderHandshake(): HTMLElement {
         <p class="section-kicker">On the wire</p>
         <h2 id="handshake-heading" tabindex="-1">Handshake Size, Honestly</h2>
         <p class="section-footnote">
-          PQ key shares are bigger — that is the one real cost. Here is what your TLS handshake
+          PQ key shares are bigger — the most visible wire-format cost. Here is what your TLS handshake
           carries in each mode, public key + ciphertext combined.
         </p>
       </div>
@@ -902,8 +902,9 @@ function renderHandshake(): HTMLElement {
     <ol class="handshake-list">${bars}</ol>
     <p class="panel-copy">
       The jump from classical to PQ is roughly 35× the bytes; the jump from PQ to hybrid is
-      about 3%. The lesson: if you are already paying the PQ cost, the hybrid hedge is
-      essentially free.
+      about 3% (64 bytes over ML-KEM-768 alone). That is the key-share cost only: it says
+      nothing about total handshake latency, implementation complexity or middlebox
+      interoperability, which have to be measured on the deployment itself.
     </p>
 
     <figure class="middlebox-figure" aria-label="Middlebox fragmentation visualization">
